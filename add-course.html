@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Course - Course Organizer</title>
+    <link rel="stylesheet" href="style2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="logo">📚 CourseHub</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="courses.html">My Courses</a></li>
+                <li><a href="add-course.html">Add Course</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Enhanced Hero Section -->
+        <section class="add-course-hero">
+            <div class="hero-content">
+                <div class="hero-icon">➕</div>
+                <h1>Add New Course</h1>
+                <p>Organize your academic journey by adding your course details below</p>
+            </div>
+        </section>
+
+        <!-- Enhanced Form Container -->
+        <div class="enhanced-form-container">
+            <div class="form-header">
+                <i class="fas fa-graduation-cap"></i>
+                <h2>Course Information</h2>
+            </div>
+
+            <form id="courseForm">
+                <!-- Course Name -->
+                <div class="form-group gradient-bg">
+                    <label for="courseName">
+                        <i class="fas fa-book-open"></i>
+                        Course Name
+                    </label>
+                    <input type="text" id="courseName" name="courseName" required
+                        placeholder="e.g., Advanced Web Development">
+                </div>
+
+                <!-- Instructor -->
+                <div class="form-group gradient-bg-alt">
+                    <label for="instructor">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        Instructor Name
+                    </label>
+                    <input type="text" id="instructor" name="instructor" required placeholder="e.g., Dr. Sarah Johnson">
+                </div>
+
+                <!-- Credit Hours -->
+                <div class="form-group gradient-bg">
+                    <label for="credits">
+                        <i class="fas fa-coins"></i>
+                        Credit Hours
+                    </label>
+                    <select id="credits" name="credits" required>
+                        <option value="">Select Credits</option>
+                        <option value="1">1 Credit</option>
+                        <option value="2">2 Credits</option>
+                        <option value="3">3 Credits</option>
+                        <option value="4">4 Credits</option>
+                        <option value="5">5+ Credits</option>
+                    </select>
+                </div>
+
+                <!-- Course Image -->
+                <div class="form-group gradient-bg-alt">
+                    <label for="courseImage">
+                        <i class="fas fa-image"></i>
+                        Course Image (Optional)
+                    </label>
+                    <div class="file-upload-wrapper">
+                        <input type="file" id="courseImage" name="courseImage" accept="image/*">
+                        <div class="file-upload-label">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span>Choose Image</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notes -->
+                <div class="form-group full-width gradient-bg">
+                    <label for="notes">
+                        <i class="fas fa-sticky-note"></i>
+                        Additional Notes
+                    </label>
+                    <textarea id="notes" name="notes" rows="4"
+                        placeholder="e.g., Final project due Dec 15, Midterm: 92%, Weekly assignments..."></textarea>
+                </div>
+
+                <!-- Status -->
+                <div class="form-group status-group gradient-bg-alt">
+                    <label>Course Status</label>
+                    <div class="status-buttons">
+                        <label class="status-btn active">
+                            <input type="radio" name="status" value="active" checked>
+                            <i class="fas fa-play-circle"></i> Active
+                        </label>
+                        <label class="status-btn">
+                            <input type="radio" name="status" value="pending">
+                            <i class="fas fa-clock"></i> Pending
+                        </label>
+                        <label class="status-btn">
+                            <input type="radio" name="status" value="completed">
+                            <i class="fas fa-check-circle"></i> Completed
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="form-actions">
+                    <a href="courses.html" class="btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Courses
+                    </a>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-plus-circle"></i>
+                        Add Course
+                        <div class="btn-ripple"></div>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Success Message (Hidden by default) -->
+        <div class="success-message" id="successMsg">
+            <i class="fas fa-check-circle"></i>
+            <h3>Course Added Successfully!</h3>
+            <p>Your course has been added to your organizer.</p>
+            <a href="courses.html" class="btn">View My Courses</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 CourseHub. All rights reserved. | Made with ❤️ for learners everywhere</p>
+    </footer>
+
+    <script>
+        // Simple form handling for demo
+        document.getElementById('courseForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            document.querySelector('.enhanced-form-container').style.display = 'none';
+            document.getElementById('successMsg').style.display = 'flex';
+        });
+
+        // File upload styling
+        document.querySelector('.file-upload-wrapper input[type="file"]').addEventListener('change', function () {
+            const label = this.nextElementSibling;
+            if (this.files.length > 0) {
+                label.innerHTML = `<i class="fas fa-check"></i> ${this.files[0].name}`;
+                label.style.background = 'linear-gradient(45deg, #28a745, #20c997)';
+            }
+        });
+
+        // Status button styling
+        document.querySelectorAll('.status-btn input').forEach(radio => {
+            radio.addEventListener('change', function () {
+                document.querySelectorAll('.status-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                this.parentElement.classList.add('active');
+            });
+        });
+    </script>
+</body>
+
+</html>
